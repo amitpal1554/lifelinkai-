@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+Frontend/node_modules/
+Backend/node_modules/
+
+# Env / secrets
+.env
+.env.*
+Backend/.env
+Backend/env
+Backend/env.txt
+Frontend/.env
+
+# Local / runtime
+.local-mongo/
+*.log
+.DS_Store
+uploads/
+Backend/uploads/*
+!Backend/uploads/.gitkeep
+
+# Build
+Frontend/dist/
+Backend/dist/
+
+**/mongodb.tgz
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Dataset images (too large for GitHub)
+Medical Reports/
+
+# LCD.h5 tracked via Git LFS (.gitattributes)
+.report_preview/

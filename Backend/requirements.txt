@@ -1,0 +1,6 @@
+joblib
+numpy>=2,<2.3
+scikit-learn
+PyMuPDF
+Pillow
+tensorflow
