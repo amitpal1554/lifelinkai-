@@ -1,33 +1,17 @@
-import React, { useContext } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import React from "react";
+import { useNavigate } from "react-router-dom";
 import Card from "../components/Card";
 import heartImage from "../assets/heart.png";
 import lungImage from "../assets/lung.png";
 import diabetesImage from "../assets/diabetes.png";
 import breastImage from "../assets/breast.png";
-import { UserContext } from "../context/UserContext";
 import "../App.css";
 
 function PredictorsPage() {
-  const { userInfo } = useContext(UserContext);
   const navigate = useNavigate();
-
-  const handleLinkClick = (path) => {
-    if (userInfo) {
-      navigate(path);
-    } else {
-      toast.info("Please log in to access this predictor.");
-      setTimeout(() => {
-        navigate("/login");
-      }, 2000);
-    }
-  };
 
   return (
     <div className="predictor-container">
-      <ToastContainer />
       <p className="description">
         The Comprehensive Health Diagnostics Suite utilizes advanced AI
         technology for early detection and precise prediction of breast cancer,
@@ -40,7 +24,7 @@ function PredictorsPage() {
       </p>
       <div className="card-container">
         <div
-          onClick={() => handleLinkClick("/predictors/heart")}
+          onClick={() => navigate("/predictors/heart")}
           className="card"
           style={{ textDecoration: "none" }}
         >
@@ -51,7 +35,7 @@ function PredictorsPage() {
           />
         </div>
         <div
-          onClick={() => handleLinkClick("/predictors/lung")}
+          onClick={() => navigate("/predictors/lung")}
           className="card"
           style={{ textDecoration: "none" }}
         >
@@ -62,7 +46,7 @@ function PredictorsPage() {
           />
         </div>
         <div
-          onClick={() => handleLinkClick("/predictors/breast")}
+          onClick={() => navigate("/predictors/breast")}
           className="card"
           style={{ textDecoration: "none" }}
         >
@@ -73,7 +57,7 @@ function PredictorsPage() {
           />
         </div>
         <div
-          onClick={() => handleLinkClick("/predictors/diabetes")}
+          onClick={() => navigate("/predictors/diabetes")}
           className="card"
           style={{ textDecoration: "none" }}
         >

@@ -17,7 +17,6 @@ const LungPage = () => {
   const [imageFile, setImageFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [imageUploaded, setImageUploaded] = useState(false); // State to track image upload
-  const [showDummyModal, setShowDummyModal] = useState(false);
   const [showModal, setShowModal] = useState(false);
 
   const handleChange = (e) => {
@@ -227,6 +226,7 @@ const LungPage = () => {
                     Non Cancerous
                   </a>
                   <button
+                    type="button"
                     className="lung-page-button"
                     style={{ backgroundColor: "red" }}
                     onClick={() => setShowModal(false)}
@@ -238,36 +238,6 @@ const LungPage = () => {
             )}
           </div>
 
-          {showDummyModal && (
-            <div className="modal-overlay">
-              <div className="modal-content">
-                <h2>Download Dummy Lung Images</h2>
-                <p>Use these sample CT scans for testing:</p>
-                <div className="modal-links">
-                  <a
-                    href="/dummy/lung/suffering.zip"
-                    download
-                    className="lung-page-button"
-                  >
-                    Suffering
-                  </a>
-                  <a
-                    href="/dummy/lung/non_suffering.zip"
-                    download
-                    className="lung-page-button"
-                  >
-                    Not Suffering
-                  </a>
-                </div>
-                <button
-                  className="lung-page-button close-btn"
-                  onClick={() => setShowDummyModal(false)}
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          )}
         </form>
       ) : (
         <div className="lung-page-result-container">

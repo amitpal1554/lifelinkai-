@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import userRouter from "./routes/user.routes.js";
+import healthRouter from "./routes/health.routes.js";
 import predRouter from "./routes/prediction.routes.js";
 import pdfRouter from "./routes/pdf.routes.js"; // Import pdfRoutes
 
@@ -40,6 +41,7 @@ app.use(cookieParser());
 // Routes declaration
 app.use("/api/v1/users", userRouter);
 app.use("/api/v1/predict", predRouter);
+app.use("/api/v1/health", healthRouter);
 app.use("/api/pdf", pdfRouter);// Add this line to include the new PDF routes
 
 export { app };

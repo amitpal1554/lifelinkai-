@@ -4,6 +4,7 @@ import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
 import { heartScraper, diabetesScraper } from "../controllers/pdf.controller.js";
+import { verifyJWT } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
 const uploadsDirectory = path.resolve(
@@ -32,7 +33,7 @@ const upload = multer({
   },
 });
 
-router.post("/heart-scraper", upload.single("pdfFile"), heartScraper);
-router.post("/diabetes-scraper", upload.single("pdfFile"), diabetesScraper);
+router.post("/heart-scraper", verifyJWT, upload.single("pdfFile"), heartScraper);
+router.post("/diabetes-scraper", verifyJWT, upload.single("pdfFile"), diabetesScraper);
 
 export default router;

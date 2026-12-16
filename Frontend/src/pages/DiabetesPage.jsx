@@ -319,6 +319,7 @@ const DiabetesPage = () => {
                     Not Suffering Report
                   </a>
                   <button
+                    type="button"
                     className="diabetes-page-button"
                     style={{ backgroundColor: "red" }}
                     onClick={() => setShowModal(false)}

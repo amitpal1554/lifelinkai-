@@ -13,8 +13,6 @@ function Navbar() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetchProfile();
-
     const handleResize = () => {
       if (window.innerWidth > 954 && isMobile) {
         setIsMobile(false);
@@ -26,24 +24,6 @@ function Navbar() {
       window.removeEventListener("resize", handleResize);
     };
   }, [isMobile]);
-
-  const fetchProfile = async () => {
-    try {
-      const response = await fetch("/api/v1/users/profile", {
-          credentials: "include",
-        }
-      );
-      if (response.ok) {
-        const userData = await response.json();
-        setUserInfo(userData);
-      } else {
-        setUserInfo(null);
-      }
-    } catch (error) {
-      console.error("Error fetching profile:", error);
-      setUserInfo(null);
-    }
-  };
 
   const logout = async () => {
     try {
@@ -110,6 +90,15 @@ function Navbar() {
         >
           Home
         </NavLink>
+        {isLoggedIn && (
+          <NavLink
+            to="/dashboard"
+            className={({ isActive }) => isActive ? "navbar-link active" : "navbar-link"}
+            onClick={handleLinkClick}
+          >
+            Dashboard
+          </NavLink>
+        )}
         <NavLink
           to="/predictors"
           className={({ isActive }) =>
