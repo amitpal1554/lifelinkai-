@@ -1,23 +1,22 @@
 import mongoose from "mongoose";
 import { DB_NAME } from "../constants.js";
 
-const connectDB = async () => {
-  try {
-    if (!process.env.MONGODB_URI) {
-      throw new Error("MONGODB_URI is missing. Add it to Backend/.env");
-    }
+let connecting;
 
-    const connectionInstance = await mongoose.connect(
-      `${process.env.MONGODB_URI.replace(/\/$/, "")}/${DB_NAME}`,
-      { serverSelectionTimeoutMS: 10000 }
-    );
-    console.log(
-      `\n MongoDB connected !! DB HOST: ${connectionInstance.connection.host}`
-    );
-  } catch (error) {
-    console.log("MONGODB connection failed", error);
-    throw error;
+export default async function connectDB() {
+  if (mongoose.connection.readyState === 1) return mongoose;
+
+  const uri = process.env.MONGODB_URI;
+  if (!uri) throw new Error("MONGODB_URI is missing.");
+
+  if (!connecting) {
+    connecting = mongoose.connect(uri, {
+      dbName: process.env.MONGODB_DB_NAME || DB_NAME,
+      serverSelectionTimeoutMS: 10000,
+    }).finally(() => {
+      connecting = undefined;
+    });
   }
-};
 
-export default connectDB;
+  return connecting;
+}

@@ -1,14 +1,11 @@
-// require('dotenv').config({path:'./env'})
-
-import dotenv from "dotenv";
+import "dotenv/config";
 import connectDB from "./db/index.js";
 import { app } from "./app.js";
 import os from "os";
 import path from "path";
 import express from "express";
 import { fileURLToPath } from "url";
-
-dotenv.config();
+export { default } from "./vercel-handler.js";
 
 const _dirname = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const frontendBP = path.join(_dirname, "Frontend", "dist");
@@ -35,19 +32,21 @@ function getLocalIpAddress() {
 
 const port = Number(process.env.PORT) || 8080;
 
-connectDB()
-  .catch((err) => {
-    console.log("MONGODB connection failed !!!", err.message);
-  })
-  .finally(() => {
-    app.on("error", (error) => {
-      console.log("ERROR: ", error);
-    });
+if (!process.env.VERCEL) {
+  connectDB()
+    .catch((error) => {
+      console.log("MongoDB connection failed:", error.name);
+    })
+    .finally(() => {
+      app.on("error", (error) => {
+        console.log("ERROR: ", error);
+      });
 
-    app.listen(port, "0.0.0.0", () => {
-      console.log(`Server is running at port: ${port}`);
-      const ip = getLocalIpAddress();
-      console.log(`Local: http://localhost:${port}/`);
-      console.log(`Network: http://${ip}:${port}/`);
+      app.listen(port, "0.0.0.0", () => {
+        console.log(`Server is running at port: ${port}`);
+        const ip = getLocalIpAddress();
+        console.log(`Local: http://localhost:${port}/`);
+        console.log(`Network: http://${ip}:${port}/`);
+      });
     });
-  });
+}
