@@ -45,7 +45,7 @@ LifelinkAI is a smart disease prediction and health monitoring platform. It pred
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 24.x (the Vercel runtime is pinned to this version)
 - Python 3 with the ML dependencies listed in `Backend/requirements.txt`
 - MongoDB Atlas URI (or local MongoDB)
 - Git LFS (to pull `LCD.h5`)
