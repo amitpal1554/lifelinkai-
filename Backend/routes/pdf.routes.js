@@ -1,20 +1,13 @@
+import { uploadDestination } from "../utils/uploads.js";
 import express from "express";
 import multer from "multer";
 import path from "path";
-import fs from "fs";
-import { fileURLToPath } from "url";
 import { heartScraper, diabetesScraper } from "../controllers/pdf.controller.js";
 import { verifyJWT } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
-const uploadsDirectory = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../uploads"
-);
-fs.mkdirSync(uploadsDirectory, { recursive: true });
-
 const storage = multer.diskStorage({
-  destination: uploadsDirectory,
+  destination: uploadDestination,
   filename: (req, file, cb) => {
     const extension = path.extname(file.originalname).toLowerCase();
     cb(null, `${Date.now()}-${Math.random().toString(36).slice(2)}${extension}`);

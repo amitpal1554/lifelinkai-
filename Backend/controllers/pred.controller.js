@@ -1,3 +1,4 @@
+import { uploadDestination } from "../utils/uploads.js";
 import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
@@ -21,8 +22,6 @@ const pythonExecutable =
 
 import multer from "multer";
 
-const uploadsDirectory = resolve(__dirname, "../uploads");
-fs.mkdirSync(uploadsDirectory, { recursive: true });
 
 const lungModelPath = resolve(
   __dirname,
@@ -43,7 +42,7 @@ const isGitLfsPointer = (filePath) => {
 };
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadsDirectory),
+  destination: uploadDestination,
   filename: (req, file, cb) => {
     const extension = path.extname(file.originalname).toLowerCase();
     cb(null, `${Date.now()}-${Math.random().toString(36).slice(2)}${extension}`);

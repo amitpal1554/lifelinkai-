@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --prefix Frontend --include=dev && npm ci --prefix Backend --omit=dev",
+  "buildCommand": "npm run build --prefix Frontend",
+  "outputDirectory": "Frontend/dist",
+  "functions": {
+    "api/*.js": {
+      "excludeFiles": "Backend/ML/**",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/:page(login|signup|about|dashboard|health-monitoring|predictors)", "destination": "/index.html" },
+    { "source": "/predictors/:disease", "destination": "/index.html" }
+  ]
+}
