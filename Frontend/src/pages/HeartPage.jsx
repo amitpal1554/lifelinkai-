@@ -411,6 +411,7 @@ const HeartPage = () => {
                     Not Suffering Report
                   </a>
                   <button
+                    type="button"
                     className="heart-page-button"
                     style={{ backgroundColor: "red" }}
                     onClick={() => setShowModal(false)}

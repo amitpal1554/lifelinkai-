@@ -2,7 +2,7 @@ import React, { useState, useContext } from "react";
 import "../App.css";
 import LoginVector from "../assets/LoginVector.png";
 import { UserContext } from "../context/UserContext";
-import { useNavigate, Link } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -14,6 +14,8 @@ function LoginPage() {
 
   const { setUserInfo } = useContext(UserContext);
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const destination = state?.from || "/dashboard";
   async function login(e) {
     e.preventDefault();
 
@@ -52,11 +54,11 @@ function LoginPage() {
       const userInfo = await response.json();
       // Navbar expects profile shape: { data: { username, ... } }
       setUserInfo({ data: userInfo?.data?.user || userInfo?.data });
-      toast.success("Login successful! Redirecting to homepage...");
+      toast.success("Login successful!");
 
       // Delay navigation to show the toast for a few seconds
       setTimeout(() => {
-        navigate("/");
+        navigate(destination, { replace: true });
       }, 3000); // 3 seconds delay
     } catch (error) {
       console.error("Error:", error);
@@ -79,7 +81,7 @@ function LoginPage() {
       }
 
       setUserInfo({ data: responseData?.data?.user || responseData?.data });
-      navigate("/");
+      navigate(destination, { replace: true });
     } catch (error) {
       console.error("Guest login failed:", error);
       toast.error(error.message || "Guest login failed. Please try again.");

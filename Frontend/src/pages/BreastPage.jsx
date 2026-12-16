@@ -116,9 +116,7 @@ const BreastPage = () => {
             value: formData.gender === "M" ? "Male" : "Female",
           },
         ],
-        result: predictionResult.includes("not suffering")
-          ? "The person is not suffering from Breast Cancer."
-          : "The person is suffering from Breast Cancer.",
+        result: predictionResult,
       });
 
       setError("");
@@ -231,6 +229,7 @@ const BreastPage = () => {
                     Non Cancerous
                   </a>
                   <button
+                    type="button"
                     className="lung-page-button"
                     style={{ backgroundColor: "red" }}
                     onClick={() => setShowModal(false)}
@@ -252,14 +251,12 @@ const BreastPage = () => {
           <p>Gender: {formData.gender === "M" ? "Male" : "Female"}</p>
           <p
             className={`prediction-text ${
-              predictionResult.includes("not suffering")
+              predictionResult.startsWith("Benign")
                 ? "no-breast-cancer"
                 : "breast-cancer"
             }`}
           >
-            {predictionResult.includes("not suffering")
-              ? "The person is not suffering from Breast Cancer."
-              : "The person is suffering from Breast Cancer."}
+            {predictionResult}
           </p>
           <div className="lung-page-buttons-container">
             <button className="lung-page-button" onClick={generateDynamicPDF}>

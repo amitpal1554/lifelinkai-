@@ -301,7 +301,6 @@ const updateAccountDetails = asyncHandler(async (req, res) => {
 
 const getProfile = asyncHandler(async (req, res) => {
   const token = req.cookies.accessToken; // Ensure you are getting accessToken from cookies
-  console.log(token); // Check if token is retrieved correctly for debugging
 
   if (!token) {
     throw new ApiError(401, "Access Token is missing");

@@ -1,7 +1,6 @@
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 import "../App.css";
 import SignupVector from "../assets/SignupVector.png";
-import { UserContext } from "../context/UserContext";
 import { useNavigate, Link } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -13,7 +12,6 @@ function SignupPage() {
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const { setUserInfo } = useContext(UserContext);
   const navigate = useNavigate();
 
   async function signup(e) {
@@ -74,12 +72,11 @@ function SignupPage() {
         );
       }
 
-      setUserInfo({ data: responseData?.data });
-      toast.success("Signup successful! Redirecting to homepage...");
+      toast.success("Account created. Redirecting to sign-in…");
 
       // Delay navigation to show the toast for a few seconds
       setTimeout(() => {
-        navigate("/");
+        navigate("/login", { replace: true });
       }, 3000); // 3 seconds delay
     } catch (error) {
       console.error("Error:", error);

@@ -23,7 +23,8 @@
     "react-router-dom": "^6.24.1",
     "react-spinners": "^0.14.1",
     "react-toastify": "^10.0.5",
-    "styled-components": "^6.1.11"
+    "styled-components": "^6.1.11",
+    "uplot": "^1.6.32"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",

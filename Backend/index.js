@@ -13,6 +13,9 @@ dotenv.config();
 const _dirname = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const frontendBP = path.join(_dirname, "Frontend", "dist");
 app.use(express.static(frontendBP));
+app.get(["/login", "/signup", "/about", "/dashboard", "/health-monitoring", "/predictors", "/predictors/:disease"], (_req, res) => {
+  res.sendFile(path.join(frontendBP, "index.html"));
+});
 
 // Function to get the local IP address
 function getLocalIpAddress() {
