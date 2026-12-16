@@ -5,12 +5,13 @@
   "buildCommand": "npm run build --prefix Frontend",
   "outputDirectory": "Frontend/dist",
   "functions": {
-    "api/*.js": {
+    "api/index.js": {
       "excludeFiles": "Backend/ML/**",
       "maxDuration": 30
     }
   },
   "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index?__lifelinkai_path=:path*" },
     { "source": "/:page(login|signup|about|dashboard|health-monitoring|predictors)", "destination": "/index.html" },
     { "source": "/predictors/:disease", "destination": "/index.html" }
   ]
