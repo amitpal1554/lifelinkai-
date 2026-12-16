@@ -4,6 +4,9 @@
   "type": "module",
   "description": "A web application that predicts if a patient has breast cancer, diabetes, heart disease and  lung cancer based on machine learning models.",
   "main": "index.js",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "server": "nodemon -r dotenv/config --experimental-json-modules index.js",
     "client": "npm run dev --prefix ../Frontend",
