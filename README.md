@@ -58,8 +58,8 @@ python -m pip install -r Backend/requirements.txt
 
 ```bash
 git lfs install
-git clone https://github.com/amitpal1554/LifelinkAI.git
-cd LifelinkAI
+git clone https://github.com/amitpal1554/lifelinkai-.git
+cd lifelinkai-
 git lfs pull
 ```
 
